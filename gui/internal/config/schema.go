@@ -154,6 +154,7 @@ var drivers = []Driver{
 	{ID: "MVIMPACT", SelectsBy: "id"},
 	{ID: "DC1394", SelectsBy: "id", Gamma: true},
 	{ID: "OPENCV", SelectsBy: "path", Gamma: true},
+	{ID: "BASLER", SelectsBy: "id", Gamma: true},
 }
 
 // CurrentSchema is the schema GET /api/schema serves.

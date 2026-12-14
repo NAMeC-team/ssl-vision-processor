@@ -15,6 +15,7 @@
  */
 #include "cameradriver.h"
 
+#include "baslerdriver.h"
 #include "driver/opencvdriver.h"
 #ifdef SPINNAKER_AVAILABLE
 #include "driver/spinnakerdriver.h"
@@ -24,6 +25,11 @@
 #endif
 #ifdef DC1394_AVAILABLE
 #include "driver/dc1394driver.h"
+#endif
+#ifdef BASLER_AVAILABLE
+#include <atomic>
+#include "driver/baslerdriver.h"
+static std::atomic pylonInitialized = { false };
 #endif
 
 #include <yaml-cpp/yaml.h>
@@ -78,7 +84,6 @@ bool CameraConfig::autoGamma() const {
 	return gamma == 1.0;
 }
 
-
 std::unique_ptr<CameraDriver> openCamera(const CameraConfig& config) {
 #ifdef SPINNAKER_AVAILABLE
 	if(config.driverType == "SPINNAKER")
@@ -93,6 +98,15 @@ std::unique_ptr<CameraDriver> openCamera(const CameraConfig& config) {
 #ifdef DC1394_AVAILABLE
 	if(config.driverType == "DC1394")
 		return std::make_unique<DC1394Driver>(config);
+#endif
+#ifdef BASLER_AVAILABLE
+	if (config.driverType == "BASLER") {
+		if (!pylonInitialized) {
+			PylonInitialize();
+			pylonInitialized = true;
+		}
+		return std::make_unique<BaslerDriver>(config);
+	}
 #endif
 
 	if(config.driverType == "OPENCV")

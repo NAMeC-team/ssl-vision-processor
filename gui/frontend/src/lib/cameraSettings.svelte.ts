@@ -14,7 +14,7 @@ import type { VideoDevice } from "./apiTypes";
 
 // DUMMY is "no camera chosen", what a new config starts with.
 export type Driver = "DUMMY" | CameraDriver;
-export type CameraDriver = "SPINNAKER" | "MVIMPACT" | "DC1394" | "OPENCV";
+export type CameraDriver = "SPINNAKER" | "MVIMPACT" | "DC1394" | "OPENCV" | "BASLER";
 
 export type WhiteBalance = "OUTDOOR" | "INDOOR" | { red: number; blue: number };
 
@@ -54,6 +54,7 @@ const DRIVER_LABELS: Record<Driver, string> = {
   MVIMPACT: "mvIMPACT (Bluefox3)",
   DC1394: "DC1394 (IIDC FireWire)",
   OPENCV: "OpenCV (V4L2 cameras, files)",
+  BASLER: "Basler (Pylon SDK)",
 };
 
 export function drivers(): Record<Driver, DriverInfo> {

@@ -31,6 +31,7 @@ enable_language(ASM)
 option(WITH_SPINNAKER "Build with Spinnaker support (if library available)" ON)
 option(WITH_MVIMPACT "Build with mvIMPACT/Bluefox support (if library available)" ON)
 option(WITH_DC1394 "Build with DC1394 (IIDC FireWire) support (if library available)" ON)
+option(WITH_BASLER "Build with Basler cameras support using Pylon SDK" ON)
 option(NATIVE_ARCH "Optimize Release builds for this machine's CPU (-march=native); the binary may not run on others" ON)
 
 # Adapted from https://stackoverflow.com/a/48832234 CC BY-SA 4.0 by einpoklum
@@ -56,6 +57,8 @@ find_package(OpenCL REQUIRED)
 find_package(OpenCV REQUIRED COMPONENTS core imgproc imgcodecs videoio)
 find_package(Spinnaker)
 find_package(yaml-cpp REQUIRED)
+find_package(pylon 8.0.1 REQUIRED)
+add_compile_definitions(BASLER_AVAILABLE)
 
 # Protobuf links to Abseil starting with 4.22.0. The FindProtobuf module does
 # not yet account for this, so we need to use Config mode instead. However,
@@ -72,7 +75,7 @@ endif()
 
 add_compile_definitions(CL_HPP_TARGET_OPENCL_VERSION=300)
 # m (c math) and stdc++ (c++ standard library) explicitly required by LLD
-link_libraries("m" "stdc++" ${YAML_CPP_LIBRARIES} ${OpenCV_LIBS} PkgConfig::LIBAV ${SPINNAKER_LIBS} OpenCL::OpenCL protobuf::libprotobuf ${mvIMPACT_LIBS} ${DC1394_LIBRARIES})
+link_libraries("m" "stdc++" ${YAML_CPP_LIBRARIES} ${OpenCV_LIBS} PkgConfig::LIBAV ${SPINNAKER_LIBS} OpenCL::OpenCL protobuf::libprotobuf ${mvIMPACT_LIBS} ${DC1394_LIBRARIES} pylon::pylon)
 include_directories(SYSTEM ${YAML_INCLUDE_DIRS} ${OpenCV_INCLUDE_DIRS} ${SPINNAKER_INCLUDE_DIRS} Eigen3::Eigen ${mvIMPACT_INCLUDE_DIRS} ${DC1394_INCLUDE_DIRS})
 
 include_directories(src)

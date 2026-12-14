@@ -114,6 +114,15 @@
               echo
               echo "Camera SDKs (Spinnaker, mvIMPACT) are proprietary and not"
               echo "packaged here; the OpenCV and DC1394 backends are available."
+
+              pylon_root="/opt/pylon"
+              if [ -x "$pylon_root/bin/pylon-config" ]; then
+                export PYLON_ROOT="$pylon_root"
+                export CMAKE_PREFIX_PATH="$PYLON_ROOT''${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}"
+                echo "pylon: host SDK $("$PYLON_ROOT/bin/pylon-config" --version) from $PYLON_ROOT"
+              else
+                echo "pylon: no SDK found at $pylon_root"
+              fi
             '';
           };
         in

@@ -10,7 +10,7 @@ import (
 
 // CameraDrivers are ssl-vision-processor's camera drivers (src/driver). Which
 // ones a given build has depends on the SDKs it was compiled against.
-var CameraDrivers = []string{DriverNone, "SPINNAKER", "MVIMPACT", "DC1394", "OPENCV"}
+var CameraDrivers = []string{DriverNone, "SPINNAKER", "MVIMPACT", "DC1394", "OPENCV", "BASLER"}
 
 // DriverNone is the protocol's "no camera" driver, what a new config starts
 // with until someone chooses one. Today's ssl-vision-processor exits on it.

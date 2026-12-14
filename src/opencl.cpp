@@ -57,6 +57,9 @@ bool OpenCL::searchDevice(const std::vector<cl::Platform>& platforms, cl_device_
 		platform.getDevices(type, &devices);
 
 		for(cl::Device& d : devices) {
+			auto name = d.getInfo<CL_DEVICE_NAME>();
+			VP_LOG(name);
+			if (name.find("REMBRANDT") != std::string::npos) continue;
 			device = d;
 			VP_LOG("Using device: " << platform.getInfo<CL_PLATFORM_NAME>() << " » " << device.getInfo<CL_DEVICE_NAME>());
 			return true;
@@ -71,8 +74,12 @@ cl::Kernel OpenCL::compile(const char *code, const std::string &options) {
 	sources.emplace_back(code);
 
 	cl::Program program(context, sources);
-	if (program.build({device}, options.c_str()) != CL_SUCCESS) {
-		FATAL("[OpenCL] Error during kernel compilation: " << program.getBuildInfo<CL_PROGRAM_BUILD_LOG>(device));
+	cl_int err = program.build({device}, options.c_str());
+	if (err != CL_SUCCESS) {
+		FATAL("[OpenCL] Error during kernel compilation: code " << err
+		  << " status " << program.getBuildInfo<CL_PROGRAM_BUILD_STATUS>(device)
+		  << " options '" << options << "' log: "
+		  << program.getBuildInfo<CL_PROGRAM_BUILD_LOG>(device));
 	}
 
 	std::vector<cl::Kernel> kernels;

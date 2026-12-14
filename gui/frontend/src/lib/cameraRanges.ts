@@ -154,6 +154,27 @@ export const CAMERA_RANGES: Record<CameraDriver, CameraRanges> = {
       fallback: 128,
     },
   },
+  // A copy of SPINNAKER for now
+  BASLER: {
+    exposure: {
+      min: 10,
+      max: 20000,
+      step: 10,
+      unit: "µs",
+      scale: 1,
+      fallback: 5000,
+    },
+    gain: { min: 0.1, max: 48, step: 0.1, unit: "dB", scale: 1, fallback: 5 },
+    gamma: { min: 0.25, max: 4, step: 0.05, unit: "", scale: 1, fallback: 1.5 },
+    whiteBalance: {
+      min: 0.25,
+      max: 4,
+      step: 0.01,
+      unit: "",
+      scale: 1,
+      fallback: 1,
+    },
+  },
 };
 
 // File value → display value.

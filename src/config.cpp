@@ -37,6 +37,8 @@ void init_config(const std::string& configPath) {
         config.mutable_camera()->set_driver(DC1394);
     } else if(driver == "OPENCV") {
         config.mutable_camera()->set_driver(OPENCV);
+    } else if(driver == "BASLER") {
+        config.mutable_camera()->set_driver(BASLER);
     } else {
         config.mutable_camera()->set_driver(DUMMY);
     }

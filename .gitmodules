@@ -1,4 +1,4 @@
 [submodule "proto"]
 	path = proto
-	url = https://github.com/RoboCup-SSL/ssl-protocol-defs.git
+	url = https://github.com/NAMeC-team/ssl-protocol-defs.git
 	branch = dev/vision-processor
