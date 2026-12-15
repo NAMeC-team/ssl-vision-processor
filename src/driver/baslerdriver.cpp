@@ -126,11 +126,29 @@ float BaslerDriver::getWhiteBalanceBlue() {
 // unimplemented
 WhiteBalanceType BaslerDriver::getWhiteBalanceType() { return WhiteBalanceType_AutoIndoor; /* todo */ }
 
-void BaslerDriver::setGain(float gain) {}
-void BaslerDriver::setGamma(float gamma) {}
-void BaslerDriver::setExposure(float exposure) {}
-void BaslerDriver::setWhiteBalance(WhiteBalanceType type, float blue, float red) {}
-void BaslerDriver::setResolution(uint32_t width, uint32_t height) {}
+void BaslerDriver::setGain(float gain) {
+    _camera.Gain.SetValue(gain);
+}
+
+void BaslerDriver::setGamma(float gamma) {
+    _camera.Gamma.SetValue(gamma);
+}
+
+void BaslerDriver::setExposure(float exposure) {
+    _camera.ExposureTime.SetValue(exposure);
+}
+
+void BaslerDriver::setWhiteBalance(WhiteBalanceType type, float blue, float red) {
+    _camera.BalanceRatioSelector.SetValue(Basler_UniversalCameraParams::BalanceRatioSelector_Blue);
+    _camera.BalanceRatio.SetValue(blue);
+    _camera.BalanceRatioSelector.SetValue(Basler_UniversalCameraParams::BalanceRatioSelector_Red);
+    _camera.BalanceRatio.SetValue(red);
+}
+
+void BaslerDriver::setResolution(uint32_t width, uint32_t height) {
+    _camera.Width.SetValue(width);
+    _camera.Height.SetValue(height);
+}
 
 BaslerDriver::~BaslerDriver() {
     _camera.Close();
